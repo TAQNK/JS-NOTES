@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //rest paramter
+        function add(a , b ,...c){
+            return a + b + c.reduce((acc , ele) => acc = ele);
+
+        }
+        console.log(add(10,20,30));
+
+        //spread operator with arrays
+        let a = [12,12,1,2];
+        let b = [12,12, ...a];
+        console.log(b);
+        console.log( ...b);
+
+        // sread operator with objects
+        let person = {
+            name : "tanishq",
+            age : 22 
+        }
+        let address = {
+            palce :"banglore"
+        }
+
+        let personDetails = {};
+
+        for(let key in person){
+            personDetails[key] = person[key];
+        }
+        for(let key in address){
+            personDetails[key]  = address[key];
+        }
+        console.log(personDetails);
+
+        // spread array in an object
+
+        let arr = [1,2,3,4,5];
+        let obj = {...arr};
+        console.log(obj);
+        // Output : {0: 1, 1: 2, 2: 3, 3: 4, 4: 5}
+
+        // spread object in an array
+
+        // let arrSpread = [...obj];
+        // console.log(arrSpread);
+        // Ouput : Type Error Object is not iterable.
+
+
+        // spliting a string in an array using spread
+        let str = "tanishq"
+        let spreadString = str.split("");
+        let spreadStringS = [...str];
+        console.log(spreadString);
+        console.log(spreadStringS);
+
+        // destructuring arrays
+
+        let arrDes = ["443" , "1st floor" , "ln"];
+        let [add1 , add2 , add3] = arrDes
+        console.log(add1 +" "+add2 +" " +add3);
+
+        // destructuring objects
+
+        let objDes = {name : "tanishq" , age : 22};
+        let {name , age} = objDes;
+        console.log(name);
+
+
+        // object in an array how to detrucure an array and also the object
+
+        let arrObj = ["tanishq" , "pal" , {addressO : "laxmi nagar" , palceO : "delhi"}]
+        let [firstName , lastName , {addressO}] = arrObj;
+
+        console.log(addressO);
+
+        // task
+        let arrTask = [{data :["abc",{userNameTask : "efg" , addressTask :{ cityTask : "BLR" , pin : 56566}}]}];
+        let [{data:[ , {userNameTask , addressTask:{cityTask , pin}}]}] = arrTask;
+        console.log(pin);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="reverseSen">
+      <h2>Reverse Sentence</h2>
+      <input type="text" id="input" placeholder="Enter a senetence" />
+      <button id="sbtBtn">Reverse</button>
+      <div id="output"></div>
+    </div>
+
+    <script>
+      const btn = document.getElementById("sbtBtn");
+      btn.addEventListener("click", () => {
+        const str = document.getElementById("input").value;
+
+        const output = document.getElementById("output");
+        output.textContent = str.split(" ").reverse().map((word) => word.split("").reverse().join("")).join(" ");
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            height: 100vh;
+            background-color: black;
+        }
+        .paldinromeProgram{
+            margin: auto;
+            background-color: aliceblue;
+            padding: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-radius: 10px;
+        }
+        .fibonaciiSeries{
+            background-color: beige;
+            margin: auto;
+            text-align: center;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="paldinromeProgram">
+        <h1 >Palindrome Program</h1>
+    <input id="number" type="text" placeholder="Enter number here ">
+    <button id="btn">Find Palindrome</button>
+    <div id="palindrome"></div>
+    </div>
+    <div class="fibonaciiSeries">
+        <h1 >Fibonacci Program</h1>
+    <input id="fibNum" type="text" placeholder="Enter number here ">
+    <button id="fibBtn">Find Fibonacii</button>
+    <div id="finacii"></div>
+
+    </div>
+    <script>
+        
+        const btn  = document.getElementById("btn");
+
+        btn.addEventListener("click" ,()=>{
+            const input = document.getElementById("number").value;
+const output  = document.getElementById("palindrome");
+            if(palindrome(input)){
+                output.textContent = "Yes it is a palindrome number or string."
+            }else{
+                output.textContent  =  "No it is not a palindrome number or string."
+            }
+        })
+
+        function palindrome(str){
+            // let i = 0;
+            // let j = input.length - 1;
+            // console.log(typeof input);
+            // while(i < j){
+            //     if(input[i] !== input[j]){
+            //         return false;
+            //     }
+            //     i++;
+            //     j--;
+            // }
+            //  return true;
+
+            return str === str.split(" ").reverse().join("");
+
+        }
+
+        // fibonacii series
+
+        const fibInput=  document.getElementById("fibNum").value;
+
+        const fibBtn = document.getElementById("fibBtn");
+        fibBtn.addEventListener("click" , () => {
+            
+        const fibInput=  +document.getElementById("fibNum").value;
+
+        const fibSeries = fibonacci(fibInput , "" , 0 ,1);
+
+        const fibOutput = document.getElementById("finacii");
+        fibOutput.textContent = fibSeries;
+        });
+
+        function fibonacci(num , output , f , s){
+            if(num == 0){
+                return output;
+            }
+            output = output + f +" ";
+
+            return fibonacci(--num , output , s , f+s);
+        }
+       
+
+
+    </script>
+</body>
+
+</html>

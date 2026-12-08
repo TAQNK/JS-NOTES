@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // this keyword
+      // this inside object inside normal funiton
+      // let obj = {
+      //     name : "tanishq",
+      //     greet(){
+      //         console.log(this.name);
+      //     }
+      // }
+      // this inside arrow fn
+      // 
+      // let obj = {
+      //     name : "tanishq",
+      //     greet : ()=>{
+      //         console.log(this.name);
+      //     }
+      // } 
+      // obj.greet();
+      // -> will not work as this for arrow functions is not defined .
+
+      // let obj = {
+      //     name : "tanishq",
+      //     greet : function (){
+      //         console.log(this.name);
+      //     }
+      // }
+
+      // let obj = {
+      //     name : "tanishq",
+      //     greet:function g(){
+      //         console.log(this.name);
+      //     }
+      // }
+      // obj.greet();
+
+      // Most important(the reason why call ,apply and bind are introduced.)
+
+      // const obj = {
+      //     username : "Tanishq",
+      //     age : 22,
+      //     parent : function (){
+      //         const  child =  ()=>{
+      //             console.log(this.username);
+      //         }
+      //         child();
+      //     }
+
+      // }
+      // output : "tanishq"
+      // explaination : parent clouser get gen. and arrow functions use exical this i.e parent scope this until it reaches window object.
+      // obj.parent();
+
+      //   const obj = {
+      //     username : "Tanishq",
+      //     age : 22,
+      //     parent : function (){
+      //         const  child =  function(){
+      //             console.log(this.username);
+      //         }
+      //         child();
+      //     }
+
+      // }
+      // obj.parent();
+
+      // -----------------------------------------------------
+      // SPECIAL CASES:
+      // -----------------------------------------------------
+      // 1. nested objects
+
+      // const obj = {
+      //     name : "tansihq",
+      //     team : {
+      //         name : "username",
+      //         greet(){
+      //             console.log(this.name);
+      //         }
+      //     }
+      // }
+      // console.log(obj.team.greet()) 
+      // just look at left whose calling the method /function.
+
+      // MOST IMP :accessing the parent this from inner object
+
+      // const obj = {
+      //     name : "tanishq",
+      //     team  : {
+      //         name : "username",
+      //         greet(){
+      //             const thisChild = obj.returnParentThis();
+      //             console.log(thisChild.name);
+      //         }
+      //     }
+      //     ,
+      //     returnParentThis: function (){
+      //         return this;
+      //     }
+      // }
+
+      // obj.team.greet();
+
+      // 2 . loosing this keyword (function expression) -> only the function is copied but not the this keyword
+      // window.name = "window-NAME";
+      // const obj = {
+      //     name : "tanishq",
+      //     team () {
+      //         name : "haram"
+      //         console.log(this.name);
+      //     }
+      // }
+      // const fn = obj.team;
+      // fn();
+
+      // output :   -> as this is pointing to window
+
+      //    interesting questions
+      // const person = {
+      //   name: "abc",
+      //   friend: {
+      //     name: "jio",
+      //     show() {
+      //       const display = () => {
+      //         console.log(this.name);
+      //       };
+      //       display();
+      //     },
+      //   },
+      // };
+      // person.friend.show();
+
+      // "use strict"
+
+      // const fn = ()=>{
+      //   console.log(this);
+      // };
+      // fn();
+      // even in strict mode this inside arror function will point ot window object.
+
+      // const fn = function (a , b){
+      //   console.log(arguments);
+      // }
+      // fn(10 ,20);
+      // const fn = () => {
+      //   console.log(arguments);
+      // }
+      // fn();
+
+      // arguments object inside arrow function is not defined.
+
+
+      // const obj = {
+      //   name : "pal",
+      //   obj2:{
+      //     name : "random",
+      //     fn : function(){
+      //       // this -> obj2 (closure)
+      //       console.log(this); // random
+      //       function click(){
+      //         console.log(this);//window
+      //       }
+      //       click(); //no object used to call this funtion so ->window
+      //     },
+      //     greet:()=>{
+      //       console.log(this.name);
+      //     }
+      //   }
+      // }
+      // obj.obj2.fn();
+
+
+        const obj = {
+        name : "pal",
+        obj2:{
+          name : "random",
+          fn : function(){
+            // this -> obj2 (closure)
+            console.log(this.name); // random
+            const click = ()=>{
+              console.log(this.name);//random
+            }
+            click(); //no object used to call this funtion so ->window
+          },
+          greet:()=>{
+            console.log(this.name);
+          }
+        }
+      }
+      obj.obj2.fn();
+    </script>
+  </body>
+</html>

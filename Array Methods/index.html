@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let arr = [12, 121, 12, 1, 21, 2];
+      // adding multiples at last
+      console.log(arr);
+      // push -> return new len of array
+      console.log(arr.push(12, 21, 4, 4, 41));
+      console.log(arr);
+      // popping elements from last
+
+      console.log(arr.pop());
+      arr.pop();
+      console.log(arr);
+      // addin elements from first
+      arr.unshift(12, 1, 2, 1, 2);
+      console.log(arr);
+      // removing elements from the first
+      arr.shift();
+
+      console.log(arr);
+      console.log("-------------------------------------------");
+
+      console.log(arr.slice(1, 5).slice(1));
+
+      console.log(arr.splice(1, 4, "new ele1", "new ele2"));
+      console.log(arr);
+
+      console.log("------------------------------------------");
+        const obj = {
+            name : "tanishq"
+        }
+        // inedx and arr are optional params
+      arr.map((e , index  , arr) => {
+        console.log(e);
+        console.log(index);
+        console.log(arr);
+        console.log("-----------------------")
+        console.log(this)
+      } , obj);
+
+      // --> problem here  (why the obj is not mapped with the this keyword defined inside the callback of map)
+
+      
+    //   filter used to filter the array based on a condtion and will always return a array even if no elements is selected
+
+      
+      const res = arr.filter((ele) => ele % 2 == 0)
+      console.log(res);
+
+
+    //   using maps with coditional statements
+
+    const res1 = arr.map((ele) => {
+        if(ele % 2 == 0){
+            return ele;
+        }
+        
+    })
+    console.log(res1)
+
+
+    console.log("-----------------------------------")
+    // preforming elements which are even and finding the sum of them
+    let sum = arr.filter(ele => ele % 2).reduce((acc , ele) => acc + ele , 10);
+    console.log(sum)
+
+
+    console.log("---------------------------------------------");
+    const arrNew=  [1,2,2,3,4,4,5,5];
+    console.log(arrNew.some((ele) => ele >10));
+
+    console.log(arrNew.every((ele) => ele > 0));
+
+    console.log(arrNew.includes(2));
+
+    console.log(arrNew.find((ele) => ele > 2)); // if not present return undefined
+
+    console.log(arrNew.findIndex((ele) => ele ===11));  // index is returned
+
+    console.log(arrNew.findLastIndex((ele) => ele > 1));
+
+
+    const arrUnorder = [32,3,21,31,13,1,2,3,1];
+
+    arrUnorder.sort((a,b)=>a-b);
+    console.log(arrUnorder);
+
+    const unsortedArrTemp = [43,2,31,12,4,3];
+
+    let sortedArr = unsortedArrTemp.toSorted((a,b)=>a-b); 
+    console.log(sortedArr);
+
+    sortedArr.reverse(); // affects the original array
+    console.log(sortedArr);
+
+    let newSortedReversed = sortedArr.toReversed();
+    console.log(newSortedReversed);
+
+    let slicedArr = newSortedReversed.toSpliced(0,2);
+    console.log(slicedArr);
+
+    console.log(newSortedReversed.includes("3"));
+
+    console.log(slicedArr.at(-1));
+
+    let strArr = ["a" , "b" , "c"];
+    console.log(strArr.join("")); // returns a new string not afftecting the original array
+    console.log(strArr);
+
+    let nestedArrays = [[[[[[[0]]]]]]]
+    console.log(nestedArrays[0][0][0][0][0][0][0]);
+    console.log(nestedArrays.flat(Infinity));
+
+    
+
+
+    </script>
+  </body>
+</html>

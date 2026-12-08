@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let str = "absda";
+        //accessing char in strings
+      console.log(str.charCodeAt(10));
+      console.log(str.codePointAt(0));
+
+      console.log(str.charAt(0));
+      console.log(str.at(0));
+      console.log(str.at(-2));
+
+      console.log(str[0]);
+      // console.log(str[-1]) dont work
+      str[0] = "c"; // -> dont make anu changes to string
+      console.log(str);
+    
+    //   string concatination
+      let concatStr = "name";
+      str = str.concat(" -> ", concatStr, ", any number of args");
+      console.log(str);
+      // text = "Hello" + " " + "World!";
+      // text = "Hello".concat(" ", "World!");
+console.log("-----------------------------------")
+
+        // part of string 
+
+        let slicedStr = str.slice(1 , 4); // 1 2 3 (start , end)
+        let slcedNeg = str.slice(-2 , -1);
+        console.log(slcedNeg)
+        console.log(slicedStr)
+        console.log("Orginal string->"+str);
+
+        let subStr = str.substring(1, 4); // values passed are only positve and negative are converted to zero
+        console.log(subStr);
+        console.log("Orginal string->"+str);
+
+        let substrJust = str.substr(1 , 4); // start and number of elements after that
+        let substrneg = str.substring(-6);// this works but is deprecated
+        console.log(substrneg);
+        console.log(substrJust);
+        console.log("Orginal string->"+str);
+
+
+        // upper to lower and lower to upper 
+        str = str.toUpperCase();
+        console.log(str)
+
+        str = str.toLowerCase();
+        console.log(str);
+
+
+        // trimming removing the spaces
+        str = " "+str.concat(" " , str , " ");
+        console.log(str);
+        str = str.trim();
+        console.log(str);
+
+        // trimStart() and trimEnd() -> white spaces from front and last
+
+        //padding at start and end
+        str = str.substring(1,5);
+        str = str.padEnd(40,"0->ATLAST") // keep on adding at last until size becomes 40
+        str = str.padStart(50 , "ATFIRST"); // keep on adding at first until size becomes 50
+        console.log(str)
+
+        // repeated strings
+        let repeatedStr = str.repeat(2); // just a str.concat(str ,....str);
+        console.log(repeatedStr)
+
+        //replacing some content of string 
+        str = str.replace("ATLAST" , "replacedNEW"); //replace only the first match
+        console.log(str);
+        // for all matches use -> /g flag set (regular expressions)
+
+        str = str.replace(/ATLAST/g , "welcomeNEW");
+        console.log(str)
+
+
+        str = str.concat( " new Part had been added.");
+        // console.log(str); 
+        str.replaceAll(/new/g , "REPLACED"); 
+        console.log(str);
+
+
+        //conversion of string to Array
+        // spread op and split()
+
+        let strArr = str.split(" ");
+        console.log(strArr)
+        console.log(...str)
+
+    </script>
+  </body>
+</html>

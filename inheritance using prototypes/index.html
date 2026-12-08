@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="main"></div>
+    <script>
+     
+
+        function Student (name , id , bornYear){
+            this.name = name ;
+            this.id = id ; 
+            this.born = bornYear;
+        }
+        let s1 = new Student("tanishq" , 1 , 2004);
+        console.log(Student.prototype); // empty object
+        console.log(s1);
+
+        Student.prototype.calAge = function (){
+            let date = new Date();
+            let year = date.getFullYear();
+            return  year - this.born;
+        }
+        console.log(s1.calAge())
+
+    </script>
+</body>
+</html>

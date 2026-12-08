@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            align-items: center;
+            height: 100vh;
+        }
+        .box{
+            margin: auto;    
+            padding: 20px;
+            background-color: black;
+            box-shadow: 0px 0px 15px 10px lightgray;
+            border-radius: 50px;
+            height: 100px;
+            width: 20%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .box button{
+            /* padding: 10px; */
+            background:linear-gradient(black , green);
+            color: white;
+            font-weight: 600;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box" id="box">
+        <button id="btn">Click</button>
+    </div>
+
+    <script>
+        const btn = document.getElementById("btn");
+        const box = document.getElementById("box");
+
+        btn.addEventListener("click" , () => {
+            const clrx = Math.floor(Math.random()*128);
+            const clry =  Math.floor(Math.random()*128);
+            const clrz =  Math.floor(Math.random()*128);
+
+            const hexValue = String(clrx) + clry + clrz ;
+
+            box.style.background = `#${hexValue}`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // class Car{
+      //     name;
+      //     color ;
+
+      //     constructor(name , color){
+      //         this.name = name ;
+      //         this.color = color;
+      //     }
+      // }
+      // const car = new Car();
+
+      // arguments object inside constructors
+      // class Car{
+      //     constructor(name , color){
+      //         this.name = name ;
+      //         this.color = color;
+      //         console.log(arguments);
+      //     }
+      // }
+      // const car = new Car("honda" , "black" , 121);
+
+      // deafult props for classes
+      // class Car{
+      //     className = "Car"
+
+      //     constructor(name , color){
+      //         this.name  = name ;
+      //         this.color = color;
+      //     }
+      // }
+      // const car = new Car();
+      // car.className = "new value"
+
+      // const car2 = new Car();
+
+      // console.log(car )
+      // car2.className = "new other"
+      // console.log(car2)
+
+      // class Car{
+      //     constructor(name , color){
+      //         this.name = name ;
+      //         this.color = color;
+      //     }
+      //     // stored in prototype
+      //     start(){
+      //         console.log(this.name + " started.");
+      //     }
+      // }
+      // const car = new Car("honda" ,"black");
+      // console.log(car);
+
+      // how we cant invoke the constructors without new keyword?
+    //   class Car {
+    //     constructor(name, color) {
+    //       this.name = name;
+    //       this.color = color;
+    //     }
+    //   }
+
+    //   const car = new Car("honda", "black");
+    //   console.log(car.constructor);
+    //   console.log(car.constructor("new Car", "red"));
+
+    // class Car{
+    //     static companyName = "Ferrai";
+
+    //     constructor(name){
+    //         this.name = name ;
+    //     }
+    // }
+    // const car = new Car("F-320");
+    // console.log(car.companyName)
+
+    // console.log(Car.companyName)
+
+    
+    // class Car{
+    //     static companyName = "Ferrai";
+
+    //     static greet(){
+    //         console.log("hey i am accessed by class only not by its objects.");
+    //     }
+    // }
+    // const car = new Car();
+    // car.greet(); -> Error
+    // console.log(car);
+    // Car.greet(); -> This only possible .
+
+
+    // Can we access static var inside non static method ?
+    // class Car{
+    //     static companyName = "HONDA"
+
+    //     static greet(){
+    //         console.log(Car.companyName);
+    //     }
+    //     start(){
+    //         console.log(this.companyName);
+    //     }
+    // }
+    // const car = new Car();
+    // // car.start(); -> static inside non static context not allowed.
+    // Car.greet();
+    </script>
+  </body>
+  11
+</html>

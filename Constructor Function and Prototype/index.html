@@ -22,49 +22,72 @@
 
       // Solution -> prototype (sharing the data from one object to anthe)
       // Shared Memory between objects
-      function User(name) {
-        this.name = name;
-        const greet = function () {
-          console.log(this.name);
-        };
+    //   function User(name) {
+    //     this.name = name;
+    //     const greet = function () {
+    //       console.log(this.name);
+    //     };
+    //   }
+    //   User.prototype.greet = function () {
+    //     console.log(this.name);
+    //   };
+
+    //   const user1 = new User("Tanishq");
+    //   const user2 = new User("Riyandh");
+
+    //   user1.greet();
+
+    //   // assignment
+    //   function Pizza(name, size, flavor) {
+    //     this.name = name;
+    //     this.size = size;
+    //     this.flavor = flavor;
+    //   }
+    //   Pizza.prototype.order = function () {
+    //     console.log(this.name + " , " + this.flavor);
+    //   };
+
+    // //   can we change properties of protoype from the object?
+    //   const p1 = new Pizza("p-name", "s", "perproni");
+    //   p1.order();
+    //   p1.order = function () {
+    //     console.log("I am defined for pizza 1 :"+this.name);
+    //   };
+    //   p1.order();
+
+    //   const p2 = new Pizza("p-2name", "xl", "cheese");
+    //   p2.order();
+
+    //   //   also we can see that object when trying to change the properties from the prototype it just creates a new function in himself and not in the prototype if follows.
+
+    //   console.log(p1);
+    //   const randomObject = {
+    //     name :"tanishq"
+    //   }
+    //   console.log(randomObject);
+
+      // Car 
+      function Car(name , color , id){
+        this.name = name ;
+        this.color = color;
+        this.id = id;
       }
-      User.prototype.greet = function () {
-        console.log(this.name);
-      };
 
-      const user1 = new User("Tanishq");
-      const user2 = new User("Riyandh");
-
-      user1.greet();
-
-      // assignment
-      function Pizza(name, size, flavor) {
-        this.name = name;
-        this.size = size;
-        this.flavor = flavor;
+      Car.prototype.start = function () {
+        console.log(this.name +" car started.")
       }
-      Pizza.prototype.order = function () {
-        console.log(this.name + " , " + this.flavor);
-      };
-
-    //   can we change properties of protoype from the object?
-      const p1 = new Pizza("p-name", "s", "perproni");
-      p1.order();
-      p1.order = function () {
-        console.log("I am defined for pizza 1 :"+this.name);
-      };
-      p1.order();
-
-      const p2 = new Pizza("p-2name", "xl", "cheese");
-      p2.order();
-
-      //   also we can see that object when trying to change the properties from the prototype it just creates a new function in himself and not in the prototype if follows.
-
-      console.log(p1);
-      const randomObject = {
-        name :"tanishq"
+      Car.prototype.stop = function () {
+        console.log(this.name + " car stopped.");
       }
-      console.log(randomObject);
+      Car.prototype.buy = function () {
+        console.log(this.name +" car bought.");
+      }
+
+      let car1  = new Car("Ferrari" , "Red" ,101);
+      car1.buy();
+      car1.start();
+      car1.stop();
+      
     </script>
   </body>
 </html>

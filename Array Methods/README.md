@@ -1,5 +1,7 @@
 <!-- Method Chaining is taking one output from one method and passing to other as input -->
 <!-- Optional Chaining  -->
+-- Just the chaining based on weather the object conatin that property or not.
+
 <!-- map is introduced to prmote method chaining over foreach -->
 --> map() vs foreach()
 

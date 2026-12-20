@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // polymorphism
+
+
+        // Method Overriding
+        class Car{
+            start(){
+                console.log("car starts");
+            }
+        }
+        class Honda extends Car{
+            start(){
+                console.log("Honda starts");
+            }
+        }
+
+        const h1 = new Honda();
+        h1.start();
+
+        const c1 = new Car();
+        c1.start();
+
+        // Polymorphism
+        // different objects sharing the same methods but performing different implementation.
+
+
+        // method overloading - using mixins
+
+        class Math{
+            add(a, b){
+                
+            }
+            
+        }
+
+    </script>
+</body>
+</html>

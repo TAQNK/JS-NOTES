@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // find the greatest digit from the number
+        let a = 1232153213;
+
+        let max = String(a).split("").map(i => Number(i)).sort((a,b) => a-b).at(-1);
+
+        console.log(max);
+
+        // frequency of each digit
+
+        let b = 1221312312;
+        let freq  = {};
+        b = String(b);
+        for(let i of b){
+            freq[i] = (freq[i] || 0) + 1;
+        }
+        console.log(freq);
+
+        // remove duplicates
+        let num = 123123213;
+        let unique = new Set(String(num));
+        console.log(unique.values());
+
+        // another solution 
+        let un =  Number(String(num).split("").filter((ele , index , arr) => arr.indexOf(ele) === index ).join(""));
+        console.log(un);
+
+        // remove zeroes
+        let as = 3212100200232102;
+        let res1 = Number(String(as).split("").filter(ele=> ele != 0).join(""));
+        console.log(res1);
+
+        let temp = as;
+        res1 = 0;
+        while(temp > 0){
+            if(temp %10 !== 0){
+                res1 =res1 * 10 +  temp%10;
+            }
+            temp = Math.floor(temp / 10);
+        }
+        console.log(res1)
+    </script>
+</body>
+</html>

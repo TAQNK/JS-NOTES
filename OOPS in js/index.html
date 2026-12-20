@@ -116,7 +116,44 @@
     // Classes will execute in strict mode . 
     // So accessing this inside class in static methods it will be undefined .
 
-    
+
+    // the extends keyword the childs prototype's will have parent's prototype instead of __proto__.
+    // reason why it is said that js have prototype inheritance model.
+    // the whole parent class becomes accessible and prototype linking will happens where child's prototype will be linked with parent's prototype.
+    class Animal{
+      sound(){
+        console.log("Animal Sound.")
+      }
+    }
+    class Dog extends Animal {
+
+    }
+    const d1 = new Dog();
+    console.log(d1);
+
+    class Pug extends Dog{
+
+    }
+    const p1 =new Pug();
+    console.log(p1);
+
+    // Multiple is not supported in js.
+    // Hiearchical inhertance
+    class Car{
+      type = "4 wheel drive"
+      start(){
+        console.log("car sarted.");
+      }
+    }
+    class realMeCar extends Car{
+
+    }
+    class TeslaCar extends Car{
+
+    }
+    console.log()
+
+
     </script>
   </body>
   11

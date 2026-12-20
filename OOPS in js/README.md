@@ -115,4 +115,38 @@ this.color = color;
 
 
 
+<!-- Difference between normal mode vs strict mode? -->
+1. Inside function this -> window (sloppy mode) , in strict mode this -> undefined
+2. using var, let and const and without them we can create variables in sloppy but not in strict mode.
 
+
+<!-- Protoypes -->
+--Reusability in same class.
+
+<!-- Inheritance? -->
+--Resuability between different classes.
+
+<!-- How inheritance works? -->
+-- Using extends keyword we can have code shared and reused by the child classes.
+-- the whole parent class becomes accessible and prototype linking will happens where child's prototype will be linked with parent's prototype.
+
+<!-- Can we stop some methods being shared or accessed by child ? -->
+-- Yes by using private methods and properties.
+
+<!-- What is inherted in js child classes? -->
+
+<!-- Inheritance vs protoype? -->
+-- Inheritance -> code resuability between multiple classes.
+-- Protype -> code reusability within same class.
+
+<!-- Types of inheritance? -->
+1. Single 
+2. Multi-level
+3. Hieachical
+4. Multiple (not supported but can do use prototype)
+5. Hybrid
+
+<!-- Can we return explicitly form the constructor functions.? -->
+-- yes but ony for non -primitive not for primitives.
+<!-- Constructor keywod? -->
+-- Parent's specific values and used to perform constructor chaining.

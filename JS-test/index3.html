@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- check whether the given number are in ascending order or not -->
+    <script>
+      let n = 1223;
+      function isAscending(num) {
+        let temp = Number(
+          String(num)
+            .split("")
+            .map((ele) => Number(ele))
+            .sort((a, b) => a - b)
+            .join(""),
+        );
+        console.log(temp);
+        return temp === num;
+      }
+      console.log(isAscending(n));
+
+      //   or
+      function isAscending1(num) {
+        num = String(num);
+        for (let i = 1; i < num.length; i++) {
+          if (num[i] < num[i - 1]) return false;
+        }
+        return true;
+      }
+      console.log(isAscending1(12));
+
+      // Check out a given number is a string numer oor not
+      // 125 => 1! + 2! + 5!
+      function isStrong(num) {
+        return (
+          num ===
+          String(num)
+            .split("")
+            .map((ele) => {
+              let fact = 1;
+              ele = Number(ele);
+              while (ele > 1) {
+                fact *= ele;
+                ele--;
+              }
+              return fact;
+            })
+            .reduce((acc, ele) => acc + ele)
+        );
+      }
+      console.log(isStrong(145));
+
+    //   with in built methods
+    function isStrng1(num){
+        let sum = 0 ;
+        let temp = num;
+        while(num > 0){
+            let digit = num %10;
+            let fact = 1;
+            while(digit > 1){
+                fact *= digit;
+                digit--;
+            }
+            sum += fact;
+            num = Math.floor(num / 10);
+        }
+        return sum === temp;
+    }
+    console.log(isStrng1(145));
+
+    // harsahd number 12 => 1+ 2 = 3 => 12 %3 = 0 true
+
+    function hasrsadNumber(num){
+        let sum = 0;
+        let temp = num ;
+        while(num > 0){
+            sum += num % 10;
+            num = Math.floor(num / 10);
+        }
+        return temp % sum === 0;
+
+    }
+    console.log(hasrsadNumber(13));
+
+    function neonNumber(num){
+        let sq = num **2;
+        let sum = 0 ;
+        let temp = num;
+        while(sq > 0){
+            sum += sq %10;
+            sq = Math.floor(sq / 10);
+        }
+        return sum === temp ;
+    }
+
+    console.log(neonNumber(9));
+
+    // spy number
+    function spyNumber(num){
+        let sum = 0, mul = 1 ;
+        while(num > 0){
+            mul *= num %10;
+            sum += num % 10;
+        }
+        return mul = sum;
+    }
+
+    // reverse an array
+    function reverseString(str){
+        let rev ="";
+        str = str.split("");
+        while(str.length != 0){
+            rev += str.pop();
+        }
+        return rev;
+    }
+    console.log(reverseString("abc"));
+
+    function reverseString2(str){
+        let rev = "";
+        for(let i = str.length - 1 ; i >= 0 ; i --){
+            rev += str[i];
+        }
+        return rev;
+    }
+    console.log(reverseString2("abx"));
+
+    // seprate the positive and negative number
+    function seprateNegAndPos(numArr){
+        let pos =[] , neg = [];
+        for(ele of numArr){
+          if(ele >=0 ){
+            pos.push(ele)
+          }else{
+            neg.push(ele)
+          }
+        } 
+        console.log("Positive :"+pos);
+        console.log("Negative :"+neg);
+    }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class Bank {
+        #balance = 0;
+
+        getBalance() {
+          return this.#balance;
+        }
+
+        deposit(amount) {
+          this.#balance += amount;
+          console.log("Amount is added successfully");
+        }
+      }
+      class Bank2 extends Bank {
+        getBalance() {
+          // return this.#balance ;
+          // not possible as private members are not inherited
+        }
+      }
+      let b2 = new Bank2();
+      b2.deposit(12021);
+      console.log(b2);
+      let b1 = new Bank();
+      console.log(b1);
+      b1.deposit(1000);
+      console.log(b1.getBalance());
+
+      //   banking app withdraw
+
+      class BankNew {
+        #pin = 1212;
+        #accountNumber = 12321312321;
+        #balance;
+        constructor(user, aadhar, min_bal) {
+          this.user = user;
+          this.aadhar = aadhar;
+          this.#balance = min_bal;
+        }
+
+        getBalance() {
+          console.log("You account balance is :" + this.#balance);
+        }
+
+        #verifyAccount(accNo) {
+          return this.#accountNumber === accNo;
+        }
+        #verifyPin(pin) {
+          return this.#pin === pin;
+        }
+        #verifyBalance(amount) {
+          return this.#balance >= amount;
+        }
+        withdraw(accountNumber, pin, amount) {
+          if (!this.#verifyAccount(accountNumber)) {
+            console.log("Invalid account number.");
+            return;
+          } else if (!this.#verifyPin(pin)) {
+            console.log("Invalid pin.");
+            return;
+          } else if (!this.#verifyBalance(amount)) {
+            console.log("Insufficient Amount.");
+            return;
+          } else {
+            this.#balance -= amount;
+            console.log("Amount withdrawn succesfully.");
+            return;
+          }
+        }
+      }
+
+      let acc1 = new BankNew("Tanishq" , 213123313 ,10000);
+
+      acc1.getBalance();
+      acc1.withdraw(12321312321 , 1212 , 1000);
+      acc1.getBalance();
+
+
+    //   static private fields
+    </script>
+  </body>
+</html>

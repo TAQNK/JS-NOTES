@@ -2,6 +2,9 @@
 Binding the data value and the methods inside a single unit.
 And defining getters and setter to modify or access the data .
 
+**Why** 
+Because of making data protected from external misconduct and any unautorized access.
+
 ex :
 
 class Bank{

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="date"></div>
+    <button id="btn">Login</button>
+    <button id="btnSignOut">Sign Out</button>
+    <script>
+        const loginBtn = document.getElementById("btn");
+        const db = {
+            email : "tanishq@gmail.com",
+            password : "12345"
+        }
+
+        btn.addEventListener("click" , ()=> {
+            const email = prompt("Enter the user email.");
+            const password = prompt("Enter the password.");
+
+            if(email === db.email && password === db.password){
+                alert("Login Success");
+            }else{
+                alert("Login Fail");
+            }
+        })
+        const signOutBtn = document.getElementById("btnSignOut");
+        signOutBtn.addEventListener("click" , ()=>{
+            const res = window.confirm("Are you sure you want to log out?");
+            
+            if(res){
+                location.href = "./home.html" ;
+            }else{
+                console.log("Same Page");
+            }
+        })
+
+        // setTimeout(() => {
+        //     console.log(10)
+        // } ,1000);
+
+        // i = 1 ;
+        // setInterval(()=>{
+        //     console.log(i++);
+        // } , 1000);
+
+        const dataContainer = document.getElementById("date");
+        setInterval(()=>{
+             const date = new Date();
+            dataContainer.textContent = date.toLocaleTimeString();
+        } , 1000);
+    </script>
+</body>
+</html>
